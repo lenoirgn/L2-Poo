@@ -1,10 +1,10 @@
 package press;
 import press.news.*;
 
-public class NewReader(){
+public class NewsReader{
     protected String name;
     protected int numberOfReceivedNews;
-    public NewReader(String name){
+    public NewsReader(String name){
         this.name=name;
         this.numberOfReceivedNews=0;
     }
@@ -15,11 +15,15 @@ public class NewReader(){
         return this.numberOfReceivedNews;
     }
 
+    public String toString(){
+        return this.name+"- Point :"+this.numberOfReceivedNews;
+    }
+
     public void receive(News news){
         this.numberOfReceivedNews++;
-        this.push(news);
+        this.publish(news);
     }
-    protected void push(News news){
+    protected void publish(News news){
         System.out.println(this+"\t+ -> \t"+ news);
     }
 }
