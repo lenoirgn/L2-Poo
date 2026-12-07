@@ -4,7 +4,7 @@ import market.Order;
 
 public class Market{
     private List<Suppliers> Listesuppliers;
-    private Map<Supplier,List<Order>> register;
+    private Map<Supplier,Order> register;
 
     public Market(){
        this.suppliers = new ArrayList<>();
@@ -16,11 +16,12 @@ public class Market{
     }
 
     public void proposeOrder(List<Order> liste){
-        for(Suppliers supplier: this.Listesuppliers){
+        List<supplier> freeSuplier=this.freeSuppliers();
+        for(Suppliers supplier: freeSuplier){
             Order order=supplier.choseOrder(liste); 
             if (order != null) {
                 liste.remove(order);
-                this.register.get(supplier).add(order);
+                this.register.put(supplier,order);
             }  
             }
     }
@@ -46,7 +47,7 @@ public class Market{
         return liste;
     }
 
-    public Map<Suppliers,List<Order>> getAssignedOrders() {
+    public Map<Suppliers,Order> getAssignedOrders() {
         return this.register;
     }
 

@@ -28,7 +28,7 @@ public class Curriculum{
     }
 
     public  int getCoeff(Subject subject) throws IllegalStateException{
-         if (!this.subjectCredits.containsKey(subject)){
+         if (!this.subjectExist(subject)){
             throw new IllegalStateException("Subject " + subject + " does not exist in curriculum " + this.name);
         }
         return this.subjectCredits.get(subject);
@@ -126,25 +126,19 @@ public class Student{
 
     public float moyGenerale(){
         Set<Subject> matieres=this.curriculum.allSubjects();
-        List<Float> listeMoy = new ArrayList<>();
-        Iterator <Subject> it= matieres.iterator();
-        while(it.hasNext()){
-            Subject mat=it.next();
-            listeMoy.add(moyParMatiere(mat)*this.curriculum.getCoeff(mat));
-            
-        }
         float sumMoyenPondere = 0;
-        for (Float note : listeMoy) {
-            sumMoyenPondere += note;
+        int sumCoef = 0;
+
+        for (Subject mat : matieres) {
+            int coef = this.curriculum.getCoeff(mat);
+
+            sumMoyenPondere += moyParMatiere(mat) * coef;
+            sumCoef += coef;
         }
 
-        Collection<Integer> listeCoef = this.curriculum.getSubjectCredits().values();
-         int SumCoef=0;
-        for ( int coef: listeCoef){
-            SumCoef+=coef;
-        }
-        return (float) sumMoyenPondere/SumCoef;
+        return sumMoyenPondere /sumCoef;
     }
+    
 
     
 
