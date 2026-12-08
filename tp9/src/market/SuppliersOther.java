@@ -1,6 +1,8 @@
-public class SuppliersOther extends{
-    public SuppliersOther( String nom,int quality,int countUnit){
-        super(nom,quality,coutUnit)
+package market;
+import java.util.List;
+public class SuppliersOther extends Suppliers{
+    public SuppliersOther( String nom,int quality,int coutUnit){
+        super(nom,quality,coutUnit);
     }
     
     @Override

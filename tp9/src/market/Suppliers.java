@@ -7,7 +7,7 @@ public abstract class Suppliers{
     protected int quality;
     protected int coutUnit;
 
-    public Suppliers( String nom,int quality,int countUnit){
+    public Suppliers( String nom,int quality,int coutUnit){
         this.nom=nom;
         this.quality=quality;
         this.coutUnit=coutUnit;
@@ -30,5 +30,9 @@ public abstract class Suppliers{
             return true;
         }
         return false;
+    }
+
+    public String toString(){
+        return this.nom;
     }
 }

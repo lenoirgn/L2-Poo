@@ -1,22 +1,35 @@
 package market;
-import java.util.ArrayList;
 import market.Order;
+import market.Suppliers;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.HashMap;
 
 public class Market{
     private List<Suppliers> Listesuppliers;
-    private Map<Supplier,Order> register;
+    private Map<Suppliers,Order> register;
 
     public Market(){
-       this.suppliers = new ArrayList<>();
+       this.Listesuppliers = new ArrayList<>();
        this.register = new HashMap<>();
     }
+
+
+    public List<Suppliers> getListeSuppliers(){
+        return this.Listesuppliers;
+    }
+
+    public Map<Suppliers, Order> getRegister() {
+    return this.register;
+}
 
     public void registerSupplier(Suppliers s){
         this.Listesuppliers.add(s);
     }
 
     public void proposeOrder(List<Order> liste){
-        List<supplier> freeSuplier=this.freeSuppliers();
+        List<Suppliers> freeSuplier=this.freeSuppliers();
         for(Suppliers supplier: freeSuplier){
             Order order=supplier.choseOrder(liste); 
             if (order != null) {
@@ -26,13 +39,10 @@ public class Market{
             }
     }
 
-    public double totalCurrentPaidCost(Suppliers supplier){
+    public double totalCurrentPaidCost(){
         double sum=0;
-        if (this.register.containsKey(supplier)){
-            for (Order o: this.register.get(supplier)){
-                sum+=o.getPaidCost();
-            }
-
+        for(Order o: this.register.values()){
+            sum+=o.getPaidCost();
         }
         return sum;
     }

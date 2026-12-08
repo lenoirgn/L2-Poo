@@ -73,4 +73,8 @@ public class Order {
       Order other = (Order) o;
       return other.getId().equals(this.getId());
    }
+
+   public String toString(){
+      return this.id;
+   }
 }
